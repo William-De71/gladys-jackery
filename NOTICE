@@ -1,0 +1,19 @@
+Gladys Jackery integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to the Jackery cloud (iot.jackeryapp.com, emqx.jackeryapp.com), the
+one of the Jackery app, for the power stations of the user's own account.
+Jackery and Explorer are trademarks of Jackery Inc.; this integration is not
+affiliated with nor endorsed by Jackery.
+
+Protocol knowledge
+------------------
+The endpoints, the login encryption, the MQTT topics, the property keys and
+the command action ids were learned from the protocol notes of socketry
+(Jesus Lopez, MIT), reverse-engineered from the Jackery app, and from the
+behavior seen by jackery-homeassistant (Akshay Kannan, MIT) and
+jackery-monitor (Yaniv Erel, MIT). Only facts about the protocol were taken;
+no code was copied from anywhere. The RSA public key of the app and the
+certificate of the Jackery broker CA are public data of the Jackery app.

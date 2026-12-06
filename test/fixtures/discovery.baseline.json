@@ -1,0 +1,358 @@
+{
+  "devices": {
+    "ext:test-integration:station:HTE1172000A12345": {
+      "external_id": "ext:test-integration:station:HTE1172000A12345",
+      "should_poll": false,
+      "params": ["JACKERY_SN", "JACKERY_DEVICE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:battery",
+          "category": "battery-storage",
+          "type": "battery-level",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:charging",
+          "category": "battery",
+          "type": "charging",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:battery-temperature",
+          "category": "device-temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -40,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:input-power",
+          "category": "energy-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 10000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:output-power",
+          "category": "energy-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 10000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:ac-input-power",
+          "category": "energy-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 10000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:car-input-power",
+          "category": "energy-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 10000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:solar-power",
+          "category": "energy-production-sensor",
+          "type": "power",
+          "unit": "watt",
+          "min": 0,
+          "max": 10000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:time-to-full",
+          "category": "duration",
+          "type": "integer",
+          "unit": "minutes",
+          "min": 0,
+          "max": 5994,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:time-left",
+          "category": "duration",
+          "type": "integer",
+          "unit": "minutes",
+          "min": 0,
+          "max": 5994,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:ac-voltage",
+          "category": "energy-sensor",
+          "type": "voltage",
+          "unit": "volt",
+          "min": 0,
+          "max": 300,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:ac-output",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:dc-output",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:usb-output",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:car-output",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:ac-input",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:dc-input",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:ups",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:super-charge",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:light",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["off", "low", "high", "sos"]
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:charge-speed",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["fast", "silent"]
+        },
+        {
+          "external_id": "ext:test-integration:station:HTE1172000A12345:battery-protection",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["full", "eco"]
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "email",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "type": "secret"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "station",
+        "settings": ["device"]
+      }
+    ],
+    "scene_triggers": [
+      {
+        "key": "error_raised",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "station",
+            "type": "string"
+          },
+          {
+            "key": "code",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "alarm_raised",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "kind",
+            "options": ["temperature", "power"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "station",
+            "type": "string"
+          },
+          {
+            "key": "kind",
+            "type": "string"
+          },
+          {
+            "key": "code",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": ["offline", "online"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "station",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "session_changed",
+        "fields": [
+          {
+            "key": "state",
+            "options": ["lost", "back"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "state",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": []
+  }
+}

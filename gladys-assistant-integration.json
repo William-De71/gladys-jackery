@@ -1,0 +1,550 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Jackery",
+  "description": {
+    "en": "Jackery Explorer power stations: battery, power, outputs and UPS mode, live.",
+    "fr": "Stations électriques Jackery Explorer : batterie, puissances, sorties et mode onduleur, en direct.",
+    "de": "Jackery-Explorer-Powerstations: Akku, Leistung, Ausgänge und USV-Modus, live.",
+    "es": "Estaciones de energía Jackery Explorer: batería, potencia, salidas y modo SAI, en directo."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-jackery:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["energy"],
+  "keywords": [
+    "Jackery",
+    "Explorer",
+    "power station",
+    "station électrique",
+    "Powerstation",
+    "estación de energía",
+    "batterie nomade",
+    "UPS",
+    "onduleur",
+    "solar generator"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-jackery/main/cover.jpg",
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Jackery account",
+        "fr": "Compte Jackery",
+        "de": "Jackery-Konto",
+        "es": "Cuenta Jackery"
+      },
+      "description": {
+        "en": "Gladys reads your power stations through the Jackery cloud, like the Jackery app (live updates, commands). Jackery allows one login per account at a time: create a second account in the app, share your power station with it, and type that second account here. Otherwise the phone app and Gladys will log each other out.",
+        "fr": "Gladys lit vos stations électriques par le cloud Jackery, comme l’appli Jackery (mises à jour en direct, commandes). Jackery n’autorise qu’une connexion à la fois par compte : créez un second compte dans l’appli, partagez-lui votre station électrique, et saisissez ce second compte ici. Sinon, l’appli du téléphone et Gladys se déconnecteront l’une l’autre.",
+        "de": "Gladys liest deine Powerstations über die Jackery-Cloud, wie die Jackery-App (Live-Aktualisierung, Befehle). Jackery erlaubt nur eine Anmeldung pro Konto gleichzeitig: Lege in der App ein zweites Konto an, teile deine Powerstation mit ihm und gib dieses zweite Konto hier ein. Sonst melden sich Handy-App und Gladys gegenseitig ab.",
+        "es": "Gladys lee sus estaciones de energía a través de la nube de Jackery, como la app Jackery (actualización en directo, órdenes). Jackery solo permite un inicio de sesión por cuenta a la vez: cree una segunda cuenta en la app, comparta con ella su estación de energía y escriba aquí esa segunda cuenta. Si no, la app del móvil y Gladys se desconectarán mutuamente."
+      },
+      "links": [
+        {
+          "url": "https://www.jackery.com/",
+          "label": {
+            "en": "Jackery",
+            "fr": "Jackery",
+            "de": "Jackery",
+            "es": "Jackery"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-jackery/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "email",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "E-mail address",
+        "fr": "Adresse e-mail",
+        "de": "E-Mail-Adresse",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "The Jackery account Gladys uses (a second account is best).",
+        "fr": "Le compte Jackery qu’utilise Gladys (un second compte, de préférence).",
+        "de": "Das Jackery-Konto, das Gladys nutzt (am besten ein zweites Konto).",
+        "es": "La cuenta Jackery que usa Gladys (mejor una segunda cuenta)."
+      },
+      "placeholder": {
+        "en": "gladys@example.com",
+        "fr": "gladys@exemple.fr",
+        "de": "gladys@beispiel.de",
+        "es": "gladys@ejemplo.es"
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "The password of this Jackery account (an account created with Google or Apple has none: create one with an e-mail address).",
+        "fr": "Le mot de passe de ce compte Jackery (un compte créé avec Google ou Apple n’en a pas : créez-en un avec une adresse e-mail).",
+        "de": "Das Passwort dieses Jackery-Kontos (ein mit Google oder Apple angelegtes Konto hat keins: lege eines mit E-Mail-Adresse an).",
+        "es": "La contraseña de esta cuenta Jackery (una cuenta creada con Google o Apple no tiene: cree una con un correo)."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names and their options. Automatic: the language of your dashboard.",
+        "fr": "Noms des fonctionnalités et de leurs options. Automatique : la langue de votre tableau de bord.",
+        "de": "Namen der Funktionen und ihrer Optionen. Automatisch: die Sprache deines Dashboards.",
+        "es": "Nombres de las funciones y de sus opciones. Automático: el idioma de su panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Logs in, lists the power stations of the account and checks the live link.",
+        "fr": "Se connecte, liste les stations électriques du compte et vérifie le lien en direct.",
+        "de": "Meldet sich an, listet die Powerstations des Kontos und prüft die Live-Verbindung.",
+        "es": "Inicia sesión, lista las estaciones de energía de la cuenta y comprueba el enlace en directo."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "station",
+      "icon": "battery-charging",
+      "label": {
+        "en": "Power station",
+        "fr": "Station électrique",
+        "de": "Powerstation",
+        "es": "Estación energía"
+      },
+      "description": {
+        "en": "Battery, input and output power, time left and outputs of a Jackery power station.",
+        "fr": "Batterie, puissances d’entrée et de sortie, autonomie et sorties d’une station électrique Jackery.",
+        "de": "Akku, Ein- und Ausgangsleistung, Restzeit und Ausgänge einer Jackery-Powerstation.",
+        "es": "Batería, potencias de entrada y salida, autonomía y salidas de una estación de energía Jackery."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Power station",
+            "fr": "Station électrique",
+            "de": "Powerstation",
+            "es": "Estación de energía"
+          },
+          "description": {
+            "en": "The first one when empty.",
+            "fr": "La première si vide.",
+            "de": "Die erste, wenn leer.",
+            "es": "La primera si está vacío."
+          }
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "error_raised",
+      "label": {
+        "en": "Jackery: error on a power station",
+        "fr": "Jackery : erreur sur une station électrique",
+        "de": "Jackery: Fehler einer Powerstation",
+        "es": "Jackery: error en una estación de energía"
+      },
+      "description": {
+        "en": "A power station reports a new error code (overload, overheating, fault…).",
+        "fr": "Une station électrique signale un nouveau code d’erreur (surcharge, surchauffe, panne…).",
+        "de": "Eine Powerstation meldet einen neuen Fehlercode (Überlast, Überhitzung, Defekt…).",
+        "es": "Una estación de energía indica un nuevo código de error (sobrecarga, sobrecalentamiento, avería…)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Power station",
+            "fr": "Station électrique",
+            "de": "Powerstation",
+            "es": "Estación de energía"
+          },
+          "description": {
+            "en": "Leave empty for any power station.",
+            "fr": "Laissez vide pour toute station électrique.",
+            "de": "Leer lassen für jede Powerstation.",
+            "es": "Déjelo vacío para cualquier estación de energía."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Power station name",
+            "fr": "Nom de la station électrique",
+            "de": "Name der Powerstation",
+            "es": "Nombre de la estación de energía"
+          }
+        },
+        {
+          "key": "code",
+          "type": "number",
+          "label": {
+            "en": "Error code",
+            "fr": "Code d’erreur",
+            "de": "Fehlercode",
+            "es": "Código de error"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_raised",
+      "label": {
+        "en": "Jackery: temperature or power alarm",
+        "fr": "Jackery : alarme de température ou de puissance",
+        "de": "Jackery: Temperatur- oder Leistungsalarm",
+        "es": "Jackery: alarma de temperatura o de potencia"
+      },
+      "description": {
+        "en": "A power station starts a temperature alarm or a power (overload) alarm.",
+        "fr": "Une station électrique déclenche une alarme de température ou de puissance (surcharge).",
+        "de": "Eine Powerstation löst einen Temperatur- oder Leistungsalarm (Überlast) aus.",
+        "es": "Una estación de energía activa una alarma de temperatura o de potencia (sobrecarga)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Power station",
+            "fr": "Station électrique",
+            "de": "Powerstation",
+            "es": "Estación de energía"
+          },
+          "description": {
+            "en": "Leave empty for any power station.",
+            "fr": "Laissez vide pour toute station électrique.",
+            "de": "Leer lassen für jede Powerstation.",
+            "es": "Déjelo vacío para cualquier estación de energía."
+          }
+        },
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Alarm",
+            "fr": "Alarme",
+            "de": "Alarm",
+            "es": "Alarma"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambas."
+          },
+          "options": [
+            {
+              "value": "temperature",
+              "label": {
+                "en": "Temperature",
+                "fr": "Température",
+                "de": "Temperatur",
+                "es": "Temperatura"
+              }
+            },
+            {
+              "value": "power",
+              "label": {
+                "en": "Power",
+                "fr": "Puissance",
+                "de": "Leistung",
+                "es": "Potencia"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Power station name",
+            "fr": "Nom de la station électrique",
+            "de": "Name der Powerstation",
+            "es": "Nombre de la estación de energía"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Alarm (temperature / power)",
+            "fr": "Alarme (temperature / power)",
+            "de": "Alarm (temperature / power)",
+            "es": "Alarma (temperature / power)"
+          }
+        },
+        {
+          "key": "code",
+          "type": "number",
+          "label": {
+            "en": "Alarm code",
+            "fr": "Code d’alarme",
+            "de": "Alarmcode",
+            "es": "Código de alarma"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Jackery: power station offline or online",
+        "fr": "Jackery : station électrique hors ligne ou en ligne",
+        "de": "Jackery: Powerstation offline oder online",
+        "es": "Jackery: estación de energía desconectada o en línea"
+      },
+      "description": {
+        "en": "A power station leaves the Jackery cloud (asleep, turned off, no Wi-Fi) or comes back.",
+        "fr": "Une station électrique quitte le cloud Jackery (veille, éteinte, sans Wi-Fi) ou revient.",
+        "de": "Eine Powerstation verlässt die Jackery-Cloud (Ruhezustand, aus, kein WLAN) oder kommt zurück.",
+        "es": "Una estación de energía sale de la nube de Jackery (reposo, apagada, sin wifi) o vuelve."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Power station",
+            "fr": "Station électrique",
+            "de": "Powerstation",
+            "es": "Estación de energía"
+          },
+          "description": {
+            "en": "Leave empty for any power station.",
+            "fr": "Laissez vide pour toute station électrique.",
+            "de": "Leer lassen für jede Powerstation.",
+            "es": "Déjelo vacío para cualquier estación de energía."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Desconectada"
+              }
+            },
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Power station name",
+            "fr": "Nom de la station électrique",
+            "de": "Name der Powerstation",
+            "es": "Nombre de la estación de energía"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection (offline / online)",
+            "fr": "Connexion (offline / online)",
+            "de": "Verbindung (offline / online)",
+            "es": "Conexión (offline / online)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "session_changed",
+      "label": {
+        "en": "Jackery: session of Gladys ended or back",
+        "fr": "Jackery : session de Gladys fermée ou rétablie",
+        "de": "Jackery: Sitzung von Gladys beendet oder zurück",
+        "es": "Jackery: sesión de Gladys cerrada o recuperada"
+      },
+      "description": {
+        "en": "Another login on the Jackery account of Gladys ended its session (Jackery allows one at a time), or Gladys logged in again.",
+        "fr": "Une autre connexion au compte Jackery de Gladys a fermé sa session (Jackery n’en autorise qu’une), ou Gladys s’est reconnectée.",
+        "de": "Eine andere Anmeldung beim Jackery-Konto von Gladys hat ihre Sitzung beendet (Jackery erlaubt nur eine), oder Gladys hat sich wieder angemeldet.",
+        "es": "Otro inicio de sesión en la cuenta Jackery de Gladys cerró su sesión (Jackery solo permite uno), o Gladys volvió a iniciar sesión."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Session",
+            "fr": "Session",
+            "de": "Sitzung",
+            "es": "Sesión"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "Ended",
+                "fr": "Fermée",
+                "de": "Beendet",
+                "es": "Cerrada"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Rétablie",
+                "de": "Zurück",
+                "es": "Recuperada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Session (lost / back)",
+            "fr": "Session (lost / back)",
+            "de": "Sitzung (lost / back)",
+            "es": "Sesión (lost / back)"
+          }
+        }
+      ]
+    }
+  ]
+}
